@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <title>Mūzikas sludinājumi / Music Ads</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --bg-soft: #111827;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --border: #1f2937;
+      --accent: #8b5cf6;   /* violet */
+      --accent2: #22c55e;  /* green */
+      --danger: #ef4444;
+      --radius: 14px;
+      --shadow: 0 18px 45px rgba(0,0,0,0.6);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #020617 100%);
+      color:var(--text);
+      line-height:1.5;
+      padding-bottom:40px;
+    }
+    a{color:var(--accent2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:rgba(5,8,22,0.92);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(148,163,184,0.2);
+      padding:10px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-weight:700;
+      font-size:1rem;
+    }
+    .logo-icon{
+      width:30px;
+      height:30px;
+      border-radius:999px;
+      background:radial-gradient(circle at 30% 30%, #22c55e, #8b5cf6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-size:16px;
+      box-shadow:0 0 18px rgba(139,92,246,0.8);
+    }
+    .logo span{
+      background:linear-gradient(90deg,#e5e7eb,#a5b4fc);
+      -webkit-background-clip:text;
+      color:transparent;
+      letter-spacing:0.03em;
+    }
+    .lang-switch button{
+      border:1px solid rgba(148,163,184,0.4);
+      background:rgba(15,23,42,0.8);
+      padding:4px 10px;
+      border-radius:999px;
+      cursor:pointer;
+      font-size:0.8rem;
+      color:var(--text-muted);
+    }
+    .lang-switch button.active{
+      background:linear-gradient(135deg,#8b5cf6,#22c55e);
+      color:#fff;
+      border-color:transparent;
+      box-shadow:0 0 12px rgba(34,197,94,0.6);
+    }
+    .search-box{
+      display:flex;
+      gap:6px;
+      flex:1;
+      max-width:360px;
+    }
+    .search-box input{
+      flex:1;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,0.4);
+      background:rgba(15,23,42,0.9);
+      color:var(--text);
+      font-size:0.85rem;
+    }
+    .search-box button{
+      padding:6px 12px;
+      border-radius:999px;
+      border:none;
+      background:linear-gradient(135deg,#8b5cf6,#22c55e);
+      color:#fff;
+      cursor:pointer;
+      font-size:0.85rem;
+      box-shadow:0 0 14px rgba(34,197,94,0.6);
+    }
+    main{
+      max-width:1000px;
+      margin:16px auto;
+      padding:0 12px;
+    }
+    .top-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:12px;
+      margin-top:6px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-size:0.85rem;
+      text-decoration:none;
+      transition:transform .12s, box-shadow .12s, background .12s;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,#8b5cf6,#22c55e);
+      color:#fff;
+      box-shadow:0 0 16px rgba(34,197,94,0.6);
+    }
+    .btn-secondary{
+      background:rgba(15,23,42,0.9);
+      color:var(--text-muted);
+      border:1px solid rgba(148,163,184,0.4);
+    }
+    .btn-danger{
+      background:linear-gradient(135deg,#ef4444,#b91c1c);
+      color:#fff;
+    }
+    .btn:hover{
+      transform:translateY(-1px);
+      box-shadow:0 10px 25px rgba(0,0,0,0.5);
+    }
+    .filters{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:8px;
+      margin-bottom:12px;
+    }
+    .filter-group{
+      background:linear-gradient(145deg,rgba(15,23,42,0.95),rgba(15,23,42,0.7));
+      border-radius:var(--radius);
+      padding:8px;
+      border:1px solid rgba(148,163,184,0.35);
+      box-shadow:var(--shadow);
+    }
+    .filter-label{
+      font-size:0.7rem;
+      text-transform:uppercase;
+      color:var(--text-muted);
+      margin-bottom:4px;
+      letter-spacing:0.08em;
+    }
+    select,.filters input{
+      width:100%;
+      padding:6px 8px;
+      border-radius:8px;
+      border:1px solid rgba(148,163,184,0.4);
+      background:rgba(15,23,42,0.9);
+      color:var(--text);
+      font-size:0.85rem;
+    }
+    .ads-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:12px;
+    }
+    .ad-card{
+      background:radial-gradient(circle at top,#1f2937,#020617);
+      border-radius:var(--radius);
+      border:1px solid rgba(148,163,184,0.35);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      box-shadow:var(--shadow);
+      transition:transform .12s, box-shadow .12s, border .12s;
+    }
+    .ad-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 22px 55px rgba(0,0,0,0.8);
+      border-color:rgba(129,140,248,0.8);
+    }
+    .ad-image{
+      background:radial-gradient(circle at 20% 0,#22c55e,#0b1120);
+      height:150px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#9ca3af;
+      font-size:0.8rem;
+    }
+    .ad-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .ad-body{
+      padding:10px;
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .ad-title{
+      font-weight:600;
+      font-size:0.95rem;
+      color:#e5e7eb;
+    }
+    .ad-price{
+      font-weight:700;
+      color:#4ade80;
+      margin-top:2px;
+    }
+    .ad-meta{
+      font-size:0.75rem;
+      color:var(--text-muted);
+    }
+    .ad-footer{
+      margin-top:6px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:0.75rem;
+      color:var(--text-muted);
+    }
+    .ad-footer .btn{
+      padding:4px 10px;
+      font-size:0.75rem;
+    }
+    footer{
+      margin-top:20px;
+      padding:12px;
+      text-align:center;
+      color:var(--text-muted);
+      font-size:0.75rem;
+    }
+    .section{display:none;}
+    .section.active{display:block;}
+    form{
+      background:radial-gradient(circle at top,#111827,#020617);
+      padding:12px;
+      border-radius:var(--radius);
+      border:1px solid rgba(148,163,184,0.4);
+      box-shadow:var(--shadow);
+      margin-bottom:12px;
+    }
+    .form-group{margin-bottom:10px;}
+    label{
+      display:block;
+      margin-bottom:4px;
+      font-size:0.85rem;
+      font-weight:600;
+      color:#e5e7eb;
+    }
+    input,textarea,select{
+      width:100%;
+      padding:8px;
+      border-radius:8px;
+      border:1px solid rgba(148,163,184,0.4);
+      background:rgba(15,23,42,0.9);
+      color:var(--text);
+      font-size:0.85rem;
+    }
+    textarea{min-height:80px;resize:vertical;}
+    .preview-images{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+    .preview-images img{
+      width:70px;
+      height:70px;
+      object-fit:cover;
+      border-radius:8px;
+      border:1px solid rgba(148,163,184,0.6);
+      box-shadow:0 10px 25px rgba(0,0,0,0.7);
+    }
+    .ad-detail{
+      background:radial-gradient(circle at top,#111827,#020617);
+      padding:12px;
+      border-radius:var(--radius);
+      border:1px solid rgba(148,163,184,0.4);
+      box-shadow:var(--shadow);
+    }
+    .ad-detail h2{margin-bottom:8px;font-size:1.1rem;}
+    .ad-detail p{margin-bottom:4px;font-size:0.9rem;}
+    .ad-detail-photos img{
+      width:100%;
+      max-height:260px;
+      object-fit:cover;
+      border-radius:10px;
+      margin-bottom:8px;
+      box-shadow:0 18px 40px rgba(0,0,0,0.8);
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:0.8rem;
+      background:rgba(15,23,42,0.9);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+    th,td{
+      border:1px solid rgba(31,41,55,0.9);
+      padding:6px;
+      text-align:left;
+    }
+    th{
+      background:linear-gradient(135deg,#111827,#020617);
+      color:#e5e7eb;
+    }
+    tr:nth-child(even){
+      background:rgba(15,23,42,0.9);
+    }
+    tr:nth-child(odd){
+      background:rgba(15,23,42,0.7);
+    }
+    @media(max-width:600px){
+      header{flex-direction:column;align-items:flex-start;}
+      .search-box{width:100%;}
+      .top-actions{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">♪</div>
+    <span data-lv="Mūzikas sludinājumi" data-en="Music Ads">Mūzikas sludinājumi</span>
+  </div>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Meklēt sludinājumus">
+    <button id="searchBtn" class="btn btn-primary" data-lv="Meklēt" data-en="Search">Meklēt</button>
+  </div>
+  <div class="lang-switch">
+    <button class="active" data-lang="lv">LV</button>
+    <button data-lang="en">EN</button>
+  </div>
+</header>
+
+<main>
+
+  <div class="top-actions">
+    <button class="btn btn-primary" id="tabListBtn">📋 <span data-lv="Sludinājumi" data-en="Listings">Sludinājumi</span></button>
+    <button class="btn btn-secondary" id="tabAddBtn">➕ <span data-lv="Pievienot" data-en="Add">Pievienot</span></button>
+    <button class="btn btn-secondary" id="tabAdminBtn">⚙ <span data-lv="Admins" data-en="Admin">Admins</span></button>
+    <select id="sortSelect" style="margin-left:auto;max-width:170px;">
+      <option value="newest" data-lv="Jaunākie" data-en="Newest first">Jaunākie</option>
+      <option value="oldest" data-lv="Vecākie" data-en="Oldest first">Vecākie</option>
+      <option value="priceAsc" data-lv="Cena ↑" data-en="Price ↑">Cena ↑</option>
+      <option value="priceDesc" data-lv="Cena ↓" data-en="Price ↓">Cena ↓</option>
+    </select>
+  </div>
+
+  <section class="filters section active" id="listFilters">
+    <div class="filter-group">
+      <div class="filter-label" data-lv="Kategorija" data-en="Category">Kategorija</div>
+      <select id="categoryFilter">
+        <option value="all" data-lv="Visas kategorijas" data-en="All categories">Visas kategorijas</option>
+        <option value="instrument" data-lv="Instrumenti" data-en="Instruments">Instrumenti</option>
+        <option value="accessory" data-lv="Aksesuāri" data-en="Accessories">Aksesuāri</option>
+        <option value="sheet" data-lv="Nošu materiāli" data-en="Sheet music & books">Nošu materiāli</option>
+        <option value="service" data-lv="Pakalpojumi" data-en="Services">Pakalpojumi</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label" data-lv="Stāvoklis" data-en="Condition">Stāvoklis</div>
+      <select id="conditionFilter">
+        <option value="all" data-lv="Jebkurš" data-en="Any">Jebkurš</option>
+        <option value="new" data-lv="Jauns" data-en="New">Jauns</option>
+        <option value="used" data-lv="Lietots" data-en="Used">Lietots</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label" data-lv="Pilsēta" data-en="City">Pilsēta</div>
+      <input id="cityFilter" type="text" placeholder="Rīga, Jelgava...">
+    </div>
+  </section>
+
+  <section id="listSection" class="section active">
+    <div id="adsGrid" class="ads-grid"></div>
+  </section>
+
+  <section id="addSection" class="section">
+    <form id="addForm">
+      <div class="form-group">
+        <label data-lv="Nosaukums" data-en="Title">Nosaukums</label>
+        <input type="text" id="title" required>
+      </div>
+      <div class="form-group">
+        <label data-lv="Apraksts" data-en="Description">Apraksts</label>
+        <textarea id="description" required></textarea>
+      </div>
+      <div class="form-group">
+        <label data-lv="Cena (€)" data-en="Price (€)">Cena (€)</label>
+        <input type="number" id="price" required min="0">
+      </div>
+      <div class="form-group">
+        <label data-lv="Kategorija" data-en="Category">Kategorija</label>
+        <select id="category">
+          <option value="instrument" data-lv="Instrumenti" data-en="Instruments">Instrumenti</option>
+          <option value="accessory" data-lv="Aksesuāri" data-en="Accessories">Aksesuāri</option>
+          <option value="sheet" data-lv="Nošu materiāli" data-en="Sheet music & books">Nošu materiāli</option>
+          <option value="service" data-lv="Pakalpojumi" data-en="Services">Pakalpojumi</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-lv="Stāvoklis" data-en="Condition">Stāvoklis</label>
+        <select id="condition">
+          <option value="new" data-lv="Jauns" data-en="New">Jauns</option>
+          <option value="used" data-lv="Lietots" data-en="Used">Lietots</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-lv="Pilsēta" data-en="City">Pilsēta</label>
+        <input type="text" id="city" required>
+      </div>
+      <div class="form-group">
+        <label data-lv="Kontakts" data-en="Contact">Kontakts</label>
+        <input type="text" id="contact" required>
+      </div>
+      <div class="form-group">
+        <label data-lv="Foto (līdz 3)" data-en="Photos (up to 3)">Foto (līdz 3)</label>
+        <input type="file" id="photos" accept="image/*" multiple>
+        <div class="preview-images" id="photoPreview"></div>
+      </div>
+      <button class="btn btn-primary" type="submit" data-lv="Saglabāt" data-en="Save">Saglabāt</button>
+    </form>
+  </section>
+
+  <section id="detailSection" class="section">
+    <div id="adDetail" class="ad-detail"></div>
+  </section>
+
+  <section id="adminSection" class="section">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th data-lv="Nosaukums" data-en="Title">Nosaukums</th>
+          <th data-lv="Pilsēta" data-en="City">Pilsēta</th>
+          <th data-lv="Cena" data-en="Price">Cena</th>
+          <th data-lv="Darbības" data-en="Actions">Darbības</th>
+        </tr>
+      </thead>
+      <tbody id="adminTableBody"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <span data-lv="Lokāla versija ar LocalStorage. Sludinājumi redzami tikai šajā ierīcē."
+        data-en="Local version using LocalStorage. Listings are visible only on this device.">
+    Lokāla versija ar LocalStorage. Sludinājumi redzami tikai šajā ierīcē.
+  </span>
+</footer>
+
+<script>
+  // ---------- LocalStorage ----------
+  function getAds() {
+    return JSON.parse(localStorage.getItem("ads") || "[]");
+  }
+  function saveAds(list) {
+    localStorage.setItem("ads", JSON.stringify(list));
+  }
+
+  // ---------- Language ----------
+  let currentLang = "lv";
+  const langButtons = document.querySelectorAll(".lang-switch button");
+  function updateLanguage(lang){
+    currentLang = lang;
+    langButtons.forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+    document.querySelectorAll("[data-lv]").forEach(el=>{
+      const text = el.getAttribute("data-"+lang);
+      if(text) el.textContent = text;
+    });
+    const searchInput = document.getElementById("searchInput");
+    searchInput.placeholder = lang==="lv" ? "Meklēt sludinājumus" : "Search listings";
+    renderAds();
+    renderAdmin();
+  }
+  langButtons.forEach(btn=>{
+    btn.addEventListener("click",()=>updateLanguage(btn.dataset.lang));
+  });
+  updateLanguage("lv");
+
+  // ---------- Sections ----------
+  const listSection = document.getElementById("listSection");
+  const addSection = document.getElementById("addSection");
+  const detailSection = document.getElementById("detailSection");
+  const adminSection = document.getElementById("adminSection");
+  const listFilters = document.getElementById("listFilters");
+
+  function showSection(name){
+    [listSection,addSection,detailSection,adminSection].forEach(s=>s.classList.remove("active"));
+    listFilters.style.display = "none";
+    if(name==="list"){listSection.classList.add("active");listFilters.style.display="grid";}
+    if(name==="add"){addSection.classList.add("active");}
+    if(name==="detail"){detailSection.classList.add("active");}
+    if(name==="admin"){adminSection.classList.add("active");}
+  }
+
+  document.getElementById("tabListBtn").onclick=()=>{showSection("list");renderAds();};
+  document.getElementById("tabAddBtn").onclick=()=>{showSection("add");};
+  document.getElementById("tabAdminBtn").onclick=()=>{showSection("admin");renderAdmin();};
+
+  // ---------- Add ----------
+  const addForm = document.getElementById("addForm");
+  const photosInput = document.getElementById("photos");
+  const photoPreview = document.getElementById("photoPreview");
+  let tempPhotos = [];
+
+  photosInput.addEventListener("change", async ()=>{
+    tempPhotos = [];
+    photoPreview.innerHTML = "";
+    const files = Array.from(photosInput.files).slice(0,3);
+    for(const file of files){
+      const base64 = await toBase64(file);
+      tempPhotos.push(base64);
+      const img = document.createElement("img");
+      img.src = base64;
+      photoPreview.appendChild(img);
+    }
+  });
+
+  function toBase64(file){
+    return new Promise(res=>{
+      const r = new FileReader();
+      r.onload=()=>res(r.result);
+      r.readAsDataURL(file);
+    });
+  }
+
+  addForm.addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const ads = getAds();
+    const ad = {
+      id: Date.now(),
+      title: document.getElementById("title").value.trim(),
+      description: document.getElementById("description").value.trim(),
+      price: Number(document.getElementById("price").value),
+      category: document.getElementById("category").value,
+      condition: document.getElementById("condition").value,
+      city: document.getElementById("city").value.trim(),
+      contact: document.getElementById("contact").value.trim(),
+      photos: tempPhotos,
+      createdAt: Date.now()
+    };
+    ads.push(ad);
+    saveAds(ads);
+    addForm.reset();
+    tempPhotos = [];
+    photoPreview.innerHTML="";
+    alert(currentLang==="lv"?"Sludinājums saglabāts":"Listing saved");
+    showSection("list");
+    renderAds();
+  });
+
+  // ---------- List ----------
+  const adsGrid = document.getElementById("adsGrid");
+  const searchInput = document.getElementById("searchInput");
+  const searchBtn = document.getElementById("searchBtn");
+  const categoryFilter = document.getElementById("categoryFilter");
+  const conditionFilter = document.getElementById("conditionFilter");
+  const cityFilter = document.getElementById("cityFilter");
+  const sortSelect = document.getElementById("sortSelect");
+
+  searchBtn.onclick = ()=>renderAds();
+  searchInput.onkeyup = e=>{if(e.key==="Enter")renderAds();};
+  categoryFilter.onchange = renderAds;
+  conditionFilter.onchange = renderAds;
+  cityFilter.oninput = renderAds;
+  sortSelect.onchange = renderAds;
+
+  function renderAds(){
+    const ads = getAds();
+    if(!adsGrid) return;
+    adsGrid.innerHTML = "";
+    const q = searchInput.value.toLowerCase();
+    const cat = categoryFilter.value;
+    const cond = conditionFilter.value;
+    const city = cityFilter.value.toLowerCase();
+    const sort = sortSelect.value;
+
+    let filtered = ads.filter(ad=>{
+      if(q && !ad.title.toLowerCase().includes(q) && !ad.description.toLowerCase().includes(q)) return false;
+      if(cat!=="all" && ad.category!==cat) return false;
+      if(cond!=="all" && ad.condition!==cond) return false;
+      if(city && !ad.city.toLowerCase().includes(city)) return false;
+      return true;
+    });
+
+    filtered.sort((a,b)=>{
+      if(sort==="newest") return b.createdAt - a.createdAt;
+      if(sort==="oldest") return a.createdAt - b.createdAt;
+      if(sort==="priceAsc") return a.price - b.price;
+      if(sort==="priceDesc") return b.price - a.price;
+      return 0;
+    });
+
+    if(filtered.length===0){
+      const p=document.createElement("p");
+      p.style.fontSize="0.9rem";
+      p.style.color="#9ca3af";
+      p.textContent=currentLang==="lv"?"Pagaidām nav sludinājumu":"No listings yet";
+      adsGrid.appendChild(p);
+      return;
+    }
+
+    filtered.forEach(ad=>{
+      const card = document.createElement("article");
+      card.className="ad-card";
+      const imgHtml = ad.photos && ad.photos[0]
+        ? `<img src="${ad.photos[0]}">`
+        : "Foto";
+      const btnText = currentLang==="lv"?"Vairāk":"Details";
+      card.innerHTML = `
+        <div class="ad-image">${imgHtml}</div>
+        <div class="ad-body">
+          <div class="ad-title">${ad.title}</div>
+          <div class="ad-price">${ad.price} €</div>
+          <div class="ad-meta">${ad.city}</div>
+          <div class="ad-footer">
+            <span>${new Date(ad.createdAt).toLocaleDateString()}</span>
+            <button class="btn btn-primary" data-id="${ad.id}">${btnText}</button>
+          </div>
+        </div>
+      `;
+      card.querySelector("button").onclick=()=>showAdDetail(ad.id);
+      adsGrid.appendChild(card);
+    });
+  }
+
+  function showAdDetail(id){
+    const ads = getAds();
+    const ad = ads.find(a=>a.id===id);
+    if(!ad) return;
+    const container = document.getElementById("adDetail");
+    let photosHtml = "";
+    (ad.photos||[]).forEach(p=>{
+      photosHtml += `<img src="${p}">`;
+    });
+    const priceLabel = currentLang==="lv"?"Cena":"Price";
+    const cityLabel = currentLang==="lv"?"Pilsēta":"City";
+    const contactLabel = currentLang==="lv"?"Kontakts":"Contact";
+    const backLabel = currentLang==="lv"?"Atpakaļ":"Back";
+    container.innerHTML = `
+      <div class="ad-detail-photos">${photosHtml}</div>
+      <h2>${ad.title}</h2>
+      <p><b>${priceLabel}:</b> ${ad.price} €</p>
+      <p><b>${cityLabel}:</b> ${ad.city}</p>
+      <p><b>${contactLabel}:</b> ${ad.contact}</p>
+      <p>${ad.description}</p>
+      <button class="btn btn-secondary" onclick="showSection('list')">${backLabel}</button>
+    `;
+    showSection("detail");
+  }
+
+  // ---------- Admin ----------
+  function renderAdmin(){
+    const tbody = document.getElementById("adminTableBody");
+    if(!tbody) return;
+    const ads = getAds();
+    tbody.innerHTML = "";
+    ads.forEach(ad=>{
+      const tr = document.createElement("tr");
+      const delText = currentLang==="lv"?"Dzēst":"Delete";
+      tr.innerHTML = `
+        <td>${ad.id}</td>
+        <td>${ad.title}</td>
+        <td>${ad.city}</td>
+        <td>${ad.price} €</td>
+        <td>
+          <button class="btn btn-danger" data-id="${ad.id}">${delText}</button>
+        </td>
+      `;
+      tr.querySelector("button").onclick=()=>{
+        const confirmText = currentLang==="lv"?"Dzēst sludinājumu?":"Delete listing?";
+        if(confirm(confirmText)){
+          let list = getAds().filter(a=>a.id!==ad.id);
+          saveAds(list);
+          renderAdmin();
+          renderAds();
+        }
+      };
+      tbody.appendChild(tr);
+    });
+  }
+
+  // ---------- Start ----------
+  renderAds();
+</script>
+
+</body>
+</html>
